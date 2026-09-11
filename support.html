@@ -1,0 +1,143 @@
+<!-- PLACEHOLDER: support@auroratvplayer.com is a placeholder address, replace with a real support mailbox before publishing -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support - Aurora TV</title>
+<style>
+  :root {
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #1C1C1E;
+    color: rgba(255,255,255,0.92);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .updated {
+    color: rgba(255,255,255,0.70);
+    font-size: 14px;
+    margin: 0 0 40px;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 40px 0 12px;
+  }
+  h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 24px 0 8px;
+  }
+  p {
+    margin: 0 0 16px;
+    font-size: 15px;
+  }
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 8px;
+    font-size: 15px;
+  }
+  a {
+    color: #0A84FF;
+    text-decoration: none;
+  }
+  a:hover { text-decoration: underline; }
+  .home {
+    display: inline-block;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.70);
+  }
+  .home a { color: rgba(255,255,255,0.70); }
+  strong { font-weight: 600; }
+  code {
+    background: #2C2C2E;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  hr {
+    border: none;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    margin: 40px 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="home"><a href="index.html">Aurora TV</a></p>
+  <h1>Support</h1>
+  <p class="updated">Last updated: September 8, 2026</p>
+
+  <h2>What Aurora TV is</h2>
+  <p>Aurora TV is a media player for the playlists and servers you already have. It does not include, provide or sell any channels, films or shows. On first launch the app has nothing to play. You add a source, an M3U playlist, an Xtream Codes login, or a Stalker or MAC portal, and Aurora plays whatever that source sends.</p>
+
+  <h2>Adding a playlist or provider</h2>
+  <ol>
+    <li>Open Aurora TV and go to the Add Connection screen (shown automatically on first run, or reachable from Settings).</li>
+    <li>Choose the type of source you have: M3U Playlist, Xtream Codes, or Stalker / MAC Portal.</li>
+    <li>For an M3U playlist, enter the playlist URL and, if you have one, an XMLTV guide URL, then save.</li>
+    <li>For Xtream Codes, enter the server address, username and password given to you by your provider.</li>
+    <li>For a Stalker or MAG portal, enter the portal address. Aurora derives the device identity itself; no extra login is usually needed.</li>
+    <li>Aurora downloads and indexes the source. This can take from a few seconds to a few minutes on a very large library.</li>
+  </ol>
+  <p>You can add more than one source and switch between them from Settings.</p>
+
+  <h2>Common problems</h2>
+
+  <h3>A stream will not play</h3>
+  <ul>
+    <li>Confirm the channel or title plays in another player (such as VLC) using the same URL. If it does not play there either, the problem is on your provider's side, not the app.</li>
+    <li>Check that your provider connection is not already at its simultaneous-stream limit; most providers only allow a fixed number of connections at once.</li>
+    <li>Some providers require a specific network or region to reach their server. Try again on a different network if you use one.</li>
+    <li>Remove and re-add the source. A provider may have changed its server address or issued new credentials.</li>
+  </ul>
+
+  <h3>No programme guide appears</h3>
+  <ul>
+    <li>A guide only appears if your source provides one. An M3U playlist needs a separate XMLTV guide URL added alongside it; Xtream and Stalker portals normally include guide data automatically, if the provider supplies it.</li>
+    <li>If you added a guide URL after the initial setup, remove and re-add the source so Aurora re-indexes it.</li>
+  </ul>
+
+  <h3>Subtitles are missing or will not load</h3>
+  <ul>
+    <li>If your source embeds subtitles in the stream, use the audio and subtitle track selector in the player to choose one.</li>
+    <li>If none are embedded, use the in-player subtitle search, which looks up matching subtitles by title, season and episode. This requires an internet connection and may not find a match for every title.</li>
+    <li>Subtitle size and delay can be adjusted from the player while a subtitle track is active.</li>
+  </ul>
+
+  <h2>Deleting your data</h2>
+  <p>Aurora TV keeps everything on your device. There is no account and nothing stored by the developer.</p>
+  <ul>
+    <li>To remove a single source or viewer profile, delete that profile from Settings. Its credentials, watch history and favourites are removed with it.</li>
+    <li>To remove everything at once, uninstall the app, or clear its storage from your device's app settings.</li>
+  </ul>
+  <p>See the <a href="privacy.html">Privacy Policy</a> for what data the app handles and where it goes.</p>
+
+  <h2>Still stuck</h2>
+  <p>Contact <a href="mailto:support@auroratvplayer.com">support@auroratvplayer.com</a> and describe your provider type (M3U, Xtream or Stalker), your device, and what you see on screen.</p>
+
+  <hr>
+  <p class="updated"><a href="privacy.html">Privacy Policy</a></p>
+</div>
+</body>
+</html>

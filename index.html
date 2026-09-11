@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora TV, a player for your own playlists</title>
+<meta name="description" content="Aurora TV plays the M3U playlist, Xtream login or MAC portal you already have, on Android TV, iPhone, iPad and Mac. No accounts, no analytics. The app ships with no channels or films of its own.">
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #1C1C1E;
+  --elev: #2C2C2E;
+  --frost: rgba(58,58,60,.85);
+  --t1: rgba(255,255,255,.92);
+  --t2: rgba(255,255,255,.7);
+  --t3: rgba(255,255,255,.64);
+  --accent: #0A84FF;
+  --edge: rgba(255,255,255,.14);
+  --hair: rgba(255,255,255,.08);
+  --sel: rgba(255,255,255,.18);
+  --star: #F5C518;
+  --pad: clamp(20px, 5vw, 72px);
+  --col: min(100% - var(--pad) * 2, 1440px);
+  --rhythm: clamp(48px, 6vw, 88px);
+  --ease: cubic-bezier(.2,.9,.2,1);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--t1);
+  font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+p { margin: 0 0 16px; }
+h1, h2, h3 { margin: 0 0 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
+h2 { font-size: clamp(28px, 3.4vw, 44px); }
+h3 { font-size: 18px; letter-spacing: -.01em; }
+:focus-visible { outline: 2.5px solid #fff; outline-offset: 4px; border-radius: 4px; }
+.wrap { width: var(--col); margin-inline: auto; }
+section { padding-block: var(--rhythm); position: relative; }
+section, .hero { scroll-margin-top: 88px; }
+.kicker {
+  font-size: 12px; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--t3); margin: 0 0 12px;
+}
+.lead { font-size: clamp(17px, 1.4vw, 20px); color: var(--t2); max-width: 60ch; }
+.small { font-size: 12px; letter-spacing: .01em; color: var(--t3); }
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 40;
+  display: flex; align-items: center; gap: 24px;
+  padding: 14px var(--pad);
+  border-bottom: 1px solid transparent;
+  transition: background-color 250ms linear, backdrop-filter 250ms linear, border-color 250ms linear;
+}
+.nav.solid {
+  background: rgba(28,28,30,.72);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom-color: var(--hair);
+}
+.mark { font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.nav ul {
+  list-style: none; display: flex; gap: 28px;
+  position: absolute; left: 50%; transform: translateX(-50%); padding: 0; font-size: 15px; color: var(--t2);
+}
+.nav ul a:hover { color: var(--t1); }
+.pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; padding: 0 30px; border-radius: 999px;
+  background: #fff; color: rgba(0,0,0,.88);
+  font-size: 15px; font-weight: 600; white-space: nowrap;
+}
+.pill.ghost {
+  background: var(--frost); color: var(--t1);
+  border: 1px solid var(--edge);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.hero {
+  position: relative; min-height: 100svh; overflow: hidden;
+  display: flex; align-items: center; background: var(--bg);
+  padding-block: clamp(96px, 12vw, 148px) clamp(48px, 6vw, 88px);
+}
+.hero-art { position: absolute; inset: -60px 0 0; z-index: 0; will-change: transform; }
+.hero-art img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: blur(48px) saturate(1.2); opacity: .45; transform: scale(1.15);
+}
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero::before {
+  background: linear-gradient(to bottom,
+    rgba(0,0,0,0) 0%, rgba(0,0,0,.13) 28%, rgba(0,0,0,.3) 54%,
+    rgba(0,0,0,.6) 78%, rgba(0,0,0,.88) 100%);
+}
+.hero::after {
+  background: linear-gradient(to right,
+    rgba(0,0,0,.72) 0%, rgba(0,0,0,.44) 30%, rgba(0,0,0,.16) 58%, rgba(0,0,0,0) 82%);
+}
+.hero-grid {
+  position: relative; z-index: 2; display: grid; align-items: center;
+  grid-template-columns: minmax(320px, 5fr) 7fr; gap: clamp(32px, 5vw, 80px);
+}
+.frame.hero-frame { box-shadow: 0 40px 90px rgba(0,0,0,.6); }
+.hero-frame { opacity: 0; transform: perspective(1600px) rotateY(-6deg) translateY(40px); }
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.ready .hero-frame {
+  opacity: 1; transform: perspective(1600px) rotateY(-6deg);
+  transition: opacity 400ms 80ms ease-out, transform 400ms 80ms var(--ease);
+}
+.ready .hero-frame:hover { transform: perspective(1600px) rotateY(0deg); transition: transform 450ms ease-out; }
+.lockup h1 { font-size: clamp(40px, 6.4vw, 82px); max-width: 16ch; }
+.lockup .lead { max-width: 52ch; }
+.plats { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 28px 0 0; padding: 0; list-style: none; }
+.plats li { font-size: 13px; color: var(--t3); display: flex; align-items: center; gap: 14px; }
+.plats li + li::before { content: ""; width: 1px; height: 13px; background: var(--hair); }
+.fade { opacity: 0; transform: translateY(40px); }
+.ready .fade { opacity: 1; transform: none; transition: opacity 400ms ease-out, transform 400ms var(--ease); }
+.shelf-sec { overflow: hidden; }
+.shelf-back { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.shelf-back i {
+  position: absolute; inset: -40px; opacity: 0;
+  background: center/cover no-repeat;
+  filter: blur(40px); transition: opacity 400ms linear;
+}
+.shelf-sec > .wrap { position: relative; z-index: 1; }
+.shelf-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 20px; }
+.shelf-head h2 { font-size: 18px; font-weight: 700; letter-spacing: -.01em; margin: 0; }
+.chev { color: var(--t3); font-size: 15px; }
+.shelf-row {
+  display: flex; gap: 18px; overflow-x: auto; padding: 24px 0 22px; margin-top: -14px;
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+  width: 100vw; margin-left: calc(50% - 50vw); padding-inline: calc(50vw - 50%);
+}
+.shelf-row::-webkit-scrollbar { display: none; }
+.card { flex: 0 0 clamp(230px, 24vw, 330px); scroll-snap-align: center; }
+.card .art {
+  aspect-ratio: 16/9; border-radius: 12px; overflow: hidden;
+  background: var(--elev); border: 1px solid var(--hair);
+  outline: 0 solid #fff; outline-offset: 4px;
+  transition: transform 140ms ease-out, outline-width 140ms ease-out;
+}
+.card .art img { width: 100%; height: 100%; object-fit: cover; }
+.card:hover .art, .card:focus-visible .art { transform: scale(1.06); outline-width: 2.5px; }
+.card:focus-visible { outline: none; }
+.card b { display: block; font-size: 15px; font-weight: 600; margin-top: 12px; }
+.card span { display: block; font-size: 13px; color: var(--t3); margin-top: 2px; }
+.link-grid { display: grid; grid-template-columns: 1fr 380px; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.stage-col { position: sticky; top: 12vh; }
+.stage { display: grid; grid-template-columns: 1fr 168px; gap: 20px; align-items: end; }
+.frame {
+  position: relative; background: #000; border: 1px solid var(--edge);
+  overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+.tvf { aspect-ratio: 16/9; border-radius: 12px; }
+.phf { aspect-ratio: 9/17; border-radius: 22px; }
+.pane {
+  position: absolute; inset: 0; opacity: 0; padding: 14px;
+  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  transition: opacity 400ms linear; pointer-events: none;
+}
+.stage[data-state="pair"] [data-p="pair"],
+.stage[data-state="copy"] [data-p="copy"],
+.stage[data-state="play"] [data-p="play"],
+.stage[data-state="grip"] [data-p="grip"] { opacity: 1; }
+.pin { display: flex; gap: 8px; justify-content: center; }
+.pin b {
+  flex: 0 0 auto; width: 34px; height: 46px; border-radius: 6px;
+  background: rgba(255,255,255,.06); border: 1px solid var(--edge);
+  display: grid; place-items: center; font-size: 22px; font-weight: 700;
+}
+.tvf .pin b { width: 52px; height: 70px; font-size: 34px; }
+.phf .pin b { width: 18px; height: 26px; font-size: 12px; color: transparent; }
+.phf .pin b.on { animation: pinfill 240ms ease-out forwards; }
+.phf .pin b:nth-child(2) { animation-delay: 120ms; }
+.phf .pin b:nth-child(3) { animation-delay: 240ms; }
+.phf .pin b:nth-child(4) { animation-delay: 360ms; }
+.phf .pin b:nth-child(5) { animation-delay: 480ms; }
+.phf .pin b:nth-child(6) { animation-delay: 600ms; }
+@keyframes pinfill { to { color: var(--t1); background: rgba(255,255,255,.18); } }
+.paired {
+  align-self: center; background: #fff; color: rgba(0,0,0,.88);
+  font-size: 11px; font-weight: 600; padding: 5px 14px; border-radius: 999px;
+  opacity: 0; animation: fadein 300ms 820ms ease-out forwards;
+}
+@keyframes fadein { to { opacity: 1; } }
+.cap { font-size: 11px; color: var(--t3); text-align: center; }
+.posters { display: flex; gap: 8px; }
+.posters i { flex: 1; aspect-ratio: 2/3; border-radius: 8px; background: rgba(255,255,255,.09); }
+.cw { border-radius: 8px; background: rgba(255,255,255,.06); padding: 8px; }
+.cw b { display: block; font-size: 11px; font-weight: 600; }
+.bar { height: 4px; border-radius: 2px; background: rgba(255,255,255,.2); margin-top: 7px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: #fff; width: 0; }
+.stage[data-state="copy"] .bar i { animation: grow 700ms ease-out forwards; }
+@keyframes grow { to { width: 62%; } }
+.plr { position: absolute; inset: 0; background: #000; padding: 14px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+.plr b { font-size: 13px; font-weight: 600; }
+.plr .bar i { width: 8%; }
+.stage[data-state="play"] .plr .bar i { animation: scrub 9s linear infinite; }
+@keyframes scrub { from { width: 8%; } to { width: 84%; } }
+.stage[data-state="grip"] .plr .bar i { width: 41%; }
+.loz {
+  position: absolute; right: 12px; bottom: 44px;
+  font-size: 10px; padding: 4px 10px; border-radius: 999px;
+  background: var(--frost); border: 1px solid var(--edge);
+}
+.res { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.06); border-radius: 8px; padding: 7px 9px; }
+.res i { width: 26px; height: 38px; border-radius: 4px; background: rgba(255,255,255,.12); flex: none; }
+.res span { font-size: 10px; color: var(--t2); }
+.tap {
+  align-self: flex-start; background: #fff; color: rgba(0,0,0,.88);
+  font-size: 10px; font-weight: 600; padding: 5px 14px; border-radius: 999px;
+}
+.stage[data-state="play"] .tap { animation: press 420ms 320ms ease-out; }
+@keyframes press { 50% { transform: scale(.96); } }
+.npb { border-radius: 10px; background: rgba(255,255,255,.07); padding: 9px; }
+.npb .row { display: flex; align-items: center; gap: 10px; font-size: 11px; }
+.npb .glyph { font-size: 13px; }
+.tracks { margin-top: 8px; display: grid; gap: 4px; }
+.tracks u { text-decoration: none; font-size: 10px; padding: 5px 8px; border-radius: 6px; background: rgba(255,255,255,.08); }
+.tracks u.on { background: #fff; color: rgba(0,0,0,.88); font-weight: 600; }
+.claims { display: grid; gap: clamp(28vh, 32vh, 40vh); padding-block: 18vh 30vh; }
+.claim h3 { font-size: clamp(20px, 2vw, 26px); }
+.claim p { color: var(--t2); font-size: 15px; }
+.claim { opacity: .7; transition: opacity 300ms linear; }
+.claim.live { opacity: 1; }
+.feat { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+.feat.flip .media { order: -1; }
+.feat .copy p { color: var(--t2); }
+.ticks { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.ticks li { position: relative; padding-left: 26px; color: var(--t2); font-size: 15px; }
+.ticks li::before { content: "+"; position: absolute; left: 0; top: -1px; color: var(--t3); font-size: 17px; }
+.tvshot { border-radius: 12px; overflow: hidden; border: 1px solid var(--edge); background: #000; position: relative; }
+.stack { position: relative; }
+.stack .tvshot + .tvshot { margin: -14% 0 0 12%; }
+.macshot { border-radius: 12px; overflow: hidden; border: 1px solid var(--edge); }
+.phoneshot { border-radius: 18px; overflow: hidden; border: 1px solid var(--edge); max-width: 300px; }
+.rv { opacity: 0; transform: translateY(24px); }
+.rv.in { opacity: 1; transform: none; transition: opacity 450ms var(--ease), transform 450ms var(--ease); }
+.nowline { position: absolute; top: 32%; bottom: 6%; left: 41%; width: 2px; background: rgba(255,255,255,.5); animation: drift 32s steps(8) infinite alternate; }
+@keyframes drift { to { transform: translateX(8px); } }
+.upnext {
+  position: absolute; right: 4%; top: 6%; width: min(46%, 262px);
+  background: var(--frost); border: 1px solid var(--edge); border-radius: 12px; padding: 12px;
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+}
+.upnext .k { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); }
+.upnext b { display: block; font-size: 13px; font-weight: 600; margin: 3px 0 6px; }
+.upnext .star { color: var(--star); font-size: 11px; }
+.upnext .btns { display: flex; gap: 8px; margin-top: 10px; }
+.cd { position: relative; overflow: hidden; background: #fff; color: rgba(0,0,0,.88); font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+.cd i { position: absolute; inset: 0 auto 0 0; background: rgba(0,0,0,.14); width: 0; animation: cdfill 5s linear infinite; }
+@keyframes cdfill { to { width: 100%; } }
+.cd span, .cancel { position: relative; }
+.cancel { background: var(--frost); border: 1px solid var(--edge); font-size: 11px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+.tp { background: var(--elev); border: 1px solid var(--edge); border-radius: 12px; padding: 14px; max-width: 340px; margin-inline: auto; }
+.tp h4 { margin: 12px 0 8px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--t3); font-weight: 600; }
+.tp h4:first-child { margin-top: 0; }
+.tp .row {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 14px; padding: 9px 12px; border-radius: 999px; margin-bottom: 6px;
+  background: transparent; transition: background-color 150ms linear, color 150ms linear;
+}
+.tp .row.sel { background: var(--sel); }
+.tp .row.foc { background: #fff; color: rgba(0,0,0,.88); font-weight: 600; }
+.tp:has(.row:hover) .row.foc:not(:hover) { background: var(--sel); color: var(--t1); font-weight: 400; }
+.tp .row:hover { background: #fff; color: rgba(0,0,0,.88); font-weight: 600; }
+.tp .row.foc:hover { background: #fff; color: rgba(0,0,0,.88); font-weight: 600; }
+.score { background: var(--elev); border: 1px solid var(--edge); border-radius: 12px; padding: 20px; }
+.score .r { display: grid; grid-template-columns: 96px 1fr 40px; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 14px; }
+.score .t { height: 8px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.score .t i { display: block; height: 100%; background: #fff; }
+.marquee { overflow: hidden; width: 100vw; margin-left: calc(50% - 50vw); margin-top: 32px; }
+.marquee ul { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; width: max-content; animation: slide 40s linear infinite; }
+.marquee:hover ul { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.marquee li { font-size: 14px; padding: 9px 20px; border-radius: 999px; background: var(--frost); border: 1px solid var(--edge); white-space: nowrap; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 24px; }
+.stats b { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; letter-spacing: -.02em; }
+.stats span { font-size: 13px; color: var(--t3); }
+.band { background: var(--elev); border-block: 1px solid var(--hair); }
+.band .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
+.band b { display: block; font-size: clamp(40px, 5vw, 66px); font-weight: 700; letter-spacing: -.02em; }
+.band span { font-size: 14px; color: var(--t2); }
+.qa { border-top: 1px solid var(--hair); }
+.qa:last-of-type { border-bottom: 1px solid var(--hair); }
+.q {
+  all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  padding: 20px 0; font-size: 17px; font-weight: 600; color: var(--t1);
+}
+.q:focus-visible { outline: 2.5px solid #fff; outline-offset: 4px; border-radius: 4px; }
+.q i { position: relative; flex: none; width: 12px; height: 12px; }
+.q i::before, .q i::after { content: ""; position: absolute; background: var(--t3); border-radius: 1px; }
+.q i::before { left: 0; top: 5px; width: 12px; height: 2px; }
+.q i::after { left: 5px; top: 0; width: 2px; height: 12px; transition: transform 220ms ease-out; }
+.qa.open .q i::after { transform: scaleY(0); }
+.a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 220ms ease-out; }
+.qa.open .a { grid-template-rows: 1fr; }
+.a > div { overflow: hidden; }
+.qa:not(.open) .a > div { visibility: hidden; }
+.a p { color: var(--t2); max-width: 78ch; padding-bottom: 20px; margin: 0; }
+.a p a { color: var(--accent); }
+.get { text-align: center; }
+.get h2 { font-size: clamp(34px, 5.6vw, 68px); max-width: 20ch; margin-inline: auto; }
+.get .lead { margin-inline: auto; }
+footer { border-top: 1px solid var(--hair); padding: 40px 0 64px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 20px; font-size: 15px; font-weight: 600; }
+footer .links a:hover { color: var(--accent); }
+footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; }
+@media (max-width: 1200px) {
+  .hero-grid { grid-template-columns: minmax(320px, 5fr) 6fr; }
+  .link-grid { grid-template-columns: 1fr 320px; }
+  .stage { grid-template-columns: 1fr 140px; }
+}
+@media (max-width: 860px) {
+  .nav ul { display: none; }
+  .hero-grid, .feat, .band .grid { grid-template-columns: 1fr; }
+  .feat.flip .media { order: 0; }
+  .stats { grid-template-columns: 1fr; gap: 16px; }
+  .band .grid { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  .link-grid { display: block; }
+  .stage-col {
+    position: sticky; top: 64px; z-index: 2;
+    background: var(--bg); padding-bottom: 12px;
+    mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
+  }
+  .tvf .posters i { aspect-ratio: 16/10; }
+  .stage { grid-template-columns: 1fr 28%; gap: 12px; max-width: min(100%, 92svh); }
+  .loz { bottom: auto; top: 10px; }
+  .claims { padding-block: 6vh 12vh; gap: 22vh; }
+  .claim { min-height: 34svh; }
+  .phoneshot { max-width: 240px; margin-inline: auto; }
+  .stack .tvshot + .tvshot { margin: 16px 0 0; }
+}
+@media (max-width: 520px) {
+  .tvf .pin b { width: 24px; height: 34px; font-size: 15px; }
+  .phf .pin { gap: 3px; }
+  .phf .pin b { width: 9px; height: 14px; font-size: 8px; }
+  .phf .pane { padding: 6px; }
+  .phf .npb .row:nth-child(2), .phf .tracks { display: none; }
+  .band .grid { grid-template-columns: 1fr; }
+  .upnext { position: static; width: auto; border-radius: 0 0 12px 12px; border-top: 0; }
+}
+@media (max-height: 520px) {
+  .tvf .pin b { width: 24px; height: 34px; font-size: 15px; }
+  .tvf .pane[data-p="pair"] { padding-top: 6px; }
+  .phf .pin { gap: 3px; }
+  .phf .pin b { width: 9px; height: 14px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .fade, .rv, .hero-frame, .ready .hero-frame, .ready .hero-frame:hover { opacity: 1; transform: none; }
+  .paired, .cd i, .bar i { opacity: 1; }
+  .cd i { width: 100%; }
+  .stage[data-state="copy"] .bar i { width: 62%; }
+  .phf .pin b { color: var(--t1); background: rgba(255,255,255,.18); }
+  .claim { opacity: 1; }
+  .card:hover .art, .card:focus-visible .art { transform: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="mark" href="index.html">Aurora TV</a>
+  <ul>
+    <li><a href="#inside">Features</a></li>
+    <li><a href="#link">Link</a></li>
+    <li><a href="#player">Player</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+</header>
+
+<div class="hero">
+  <div class="hero-art" aria-hidden="true">
+    <img src="img/hero-tv-960.jpg" width="960" height="540" alt="">
+  </div>
+  <div class="wrap hero-grid">
+    <div class="lockup fade">
+    <p class="kicker">A player for the sources you already have</p>
+    <h1>Your playlists, played properly.</h1>
+    <p class="lead">Point Aurora at an M3U playlist, an Xtream login or a MAC portal, and it plays what that source sends, on Android TV, iPhone, iPad or Mac.</p>
+    <p style="margin:26px 0 14px"><span class="pill ghost">Coming soon</span></p>
+    <p class="small">Ships with no channels or films. Bring your own playlist, Xtream login or MAC portal.</p>
+    <ul class="plats">
+      <li>Android TV</li>
+      <li>iPhone</li>
+      <li>iPad</li>
+      <li>Mac</li>
+    </ul>
+    </div>
+    <div class="frame tvf hero-frame">
+      <img src="img/hero-tv.jpg" srcset="img/hero-tv-960.jpg 960w, img/hero-tv.jpg 1920w" sizes="(max-width: 860px) 100vw, 58vw" width="1920" height="1080" alt="Aurora TV on Android TV showing a live sports shelf above a row of public domain film posters">
+    </div>
+  </div>
+</div>
+
+<section id="inside" class="shelf-sec">
+  <div class="shelf-back" aria-hidden="true"><i></i><i></i></div>
+  <div class="wrap">
+    <div class="shelf-head">
+      <h2>What is inside</h2>
+      <span class="chev" aria-hidden="true">&#8250;</span>
+    </div>
+    <div class="shelf-row" tabindex="-1">
+    <a class="card" href="#home" data-art="img/tv-home.jpg">
+      <div class="art"><img src="img/tv-home.jpg" srcset="img/tv-home-800.jpg 800w, img/tv-home.jpg 1600w" sizes="330px" width="1600" height="900" alt="Home screen with a Live Now sports shelf and a row of film posters"></div>
+      <b>Home</b><span>One backdrop, shelves built from your library</span>
+    </a>
+    <a class="card" href="#guide" data-art="img/tv-guide.jpg">
+      <div class="art"><img src="img/tv-guide.jpg" srcset="img/tv-guide-800.jpg 800w, img/tv-guide.jpg 1600w" sizes="330px" width="1600" height="900" alt="Live TV guide listing free news channels with a half hour timeline"></div>
+      <b>Live TV</b><span>The category view is the guide</span>
+    </a>
+    <a class="card" href="#library" data-art="img/tv-movies.jpg">
+      <div class="art"><img src="img/tv-movies.jpg" srcset="img/tv-movies-800.jpg 800w, img/tv-movies.jpg 1600w" sizes="330px" width="1600" height="900" alt="Movies grid of public domain posters with one card focused"></div>
+      <b>Movies and shows</b><span>Indexed on the device, searched offline</span>
+    </a>
+    <a class="card" href="#series" data-art="img/tv-series.jpg">
+      <div class="art"><img src="img/tv-series.jpg" srcset="img/tv-series-800.jpg 800w, img/tv-series.jpg 1600w" sizes="330px" width="1600" height="900" alt="Series detail page for a public domain Sherlock Holmes episode"></div>
+      <b>Series and up next</b><span>Countdown card in the last 45 seconds</span>
+    </a>
+    <a class="card" href="#tracks" data-art="img/tv-playback.jpg">
+      <div class="art"><img src="img/tv-playback.jpg" srcset="img/tv-playback-800.jpg 800w, img/tv-playback.jpg 1600w" sizes="330px" width="1600" height="900" alt="Playback settings with buffer presets and preferred audio and subtitle languages"></div>
+      <b>Subtitles and audio</b><span>Named by language, remembered per title</span>
+    </a>
+    <a class="card" href="#link" data-art="img/link-card.jpg">
+      <div class="art"><img src="img/link-card.jpg" width="800" height="450" alt="iPhone Devices screen listing nearby TVs available to pair with"></div>
+      <b>Aurora Link</b><span>Pair over Wi-Fi, play from the phone</span>
+    </a>
+    <a class="card" href="#scores" data-art="img/tv-livenow.jpg">
+      <div class="art"><img src="img/tv-livenow.jpg" srcset="img/tv-livenow-800.jpg 800w, img/tv-livenow.jpg 1600w" sizes="330px" width="1600" height="900" alt="Live Now shelf of football and cricket scorecards"></div>
+      <b>Live scores</b><span>Ten sports, beside the video</span>
+    </a>
+    <a class="card" href="#vpn" data-art="img/mac-vpn.jpg">
+      <div class="art"><img src="img/mac-vpn.jpg" srcset="img/mac-vpn-800.jpg 800w, img/mac-vpn.jpg 1600w" sizes="330px" width="1600" height="1000" alt="VPN pane on the Mac app with provider fields and a WireGuard config box"></div>
+      <b>VPN</b><span>In the sideload and Apple builds</span>
+    </a>
+    <a class="card" href="#viewers" data-art="img/tv-profile-panel.jpg">
+      <div class="art"><img src="img/tv-profile-panel.jpg" srcset="img/tv-profile-panel-800.jpg 800w, img/tv-profile-panel.jpg 1600w" sizes="330px" width="1600" height="900" alt="Viewer panel showing the current viewer and the connected demo playlist"></div>
+      <b>Viewers</b><span>Separate history, languages and locks</span>
+    </a>
+    <a class="card" href="#downloads" data-art="img/ios-player.jpg">
+      <div class="art"><img src="img/ios-player.jpg" srcset="img/ios-player-700.jpg 700w, img/ios-player.jpg 1400w" sizes="330px" width="1400" height="540" alt="iPhone player in landscape playing a free news channel"></div>
+      <b>Downloads</b><span>iPhone, iPad and Mac, resumed byte exact</span>
+    </a>
+    </div>
+  </div>
+</section>
+
+<section id="link">
+  <div class="wrap">
+    <p class="kicker rv">Aurora Link</p>
+    <h2 class="rv">Two apps on one Wi-Fi. No relay server sits between them, because none exists.</h2>
+    <p class="lead rv">Pair once with a six digit PIN. After that the phone and the TV know each other, and everything they know about what you watch travels between them directly.</p>
+  </div>
+  <div class="wrap link-grid">
+    <div class="stage-col">
+      <div class="stage" data-state="pair">
+        <div class="frame tvf">
+          <div class="pane" data-p="pair">
+            <div class="pin"><b>6</b><b>4</b><b>2</b><b>9</b><b>1</b><b>7</b></div>
+            <p class="cap">Enter this code on your phone</p>
+          </div>
+          <div class="pane" data-p="copy">
+            <div class="posters"><i></i><i></i><i></i></div>
+            <div class="cw"><b>Continue watching</b><div class="bar"><i></i></div></div>
+          </div>
+          <div class="pane" data-p="play">
+            <div class="plr"><b>The General (1926)</b><div class="bar"><i></i></div></div>
+          </div>
+          <div class="pane" data-p="grip">
+            <div class="plr"><b>The General (1926)</b><div class="bar"><i></i></div></div>
+            <span class="loz">Hindi &#183; AAC 2.0</span>
+          </div>
+        </div>
+        <div class="frame phf">
+          <div class="pane" data-p="pair">
+            <div class="pin"><b class="on">6</b><b class="on">4</b><b class="on">2</b><b class="on">9</b><b class="on">1</b><b class="on">7</b></div>
+            <span class="paired">Paired</span>
+          </div>
+          <div class="pane" data-p="copy">
+            <div class="posters"><i></i><i></i><i></i></div>
+            <div class="cw"><b>Continue watching</b><div class="bar"><i></i></div></div>
+          </div>
+          <div class="pane" data-p="play">
+            <div class="res"><i></i><span>The General (1926)</span></div>
+            <span class="tap">Play</span>
+          </div>
+          <div class="pane" data-p="grip">
+            <div class="npb">
+              <div class="row"><b>The General</b></div>
+              <div class="row"><span class="glyph">&#9199;</span><span class="glyph">&#9209;</span><span class="glyph">&#9197;</span><span>CC</span></div>
+              <div class="bar"><i style="width:41%"></i></div>
+              <div class="tracks"><u>English &#183; AAC 5.1</u><u class="on">Hindi &#183; AAC 2.0</u></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="small" style="margin-top:18px">Verified between a Mac and a Sony BRAVIA, and between a Mac and an iPhone simulator. A physical iPhone, and two TVs on one phone, are not verified yet.</p>
+    </div>
+    <div class="claims">
+      <article class="claim" data-state="pair">
+        <h3>Pair once</h3>
+        <p>Both apps have to be on the same Wi-Fi. The TV shows a six digit PIN, you type it on the phone, the two devices agree a key between themselves, and later reconnects skip the PIN.</p>
+      </article>
+      <article class="claim" data-state="copy">
+        <h3>Everything copies over</h3>
+        <p>Pairing is also the setup. The first device sends its connections and its whole viewer list, the second one applies them and syncs its own library. Watch positions and favourites travel both ways after that. Remove something on the phone and it stays removed on the TV.</p>
+      </article>
+      <article class="claim" data-state="play">
+        <h3>Play from the phone</h3>
+        <p>Search on the phone, press play, and the TV looks the title up in its own database and starts it. If the TV is already playing something, it asks whether to switch or keep watching.</p>
+      </article>
+      <article class="claim" data-state="grip">
+        <h3>Then control it</h3>
+        <p>Pause, stop, drag the scrubber or skip ten seconds, all from the phone. The audio and subtitle tracks change from there too. While the two are paired the TV reports its position, duration and track list every two seconds.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="home">
+  <div class="wrap feat">
+    <div class="copy rv">
+      <p class="kicker">Home</p>
+      <h2>Opens on what you were watching</h2>
+      <p>The top of Home plays through your last few titles, muted, thirty seconds each, resuming from the position you stopped at. It writes nothing back: four minutes of preview left the watch table untouched when we measured it.</p>
+      <p>Under it, Live Now matches sports fixtures that are on right now against your own channels, by name and kickoff time. Focus any card and the backdrop behind the whole screen crossfades to match it.</p>
+    </div>
+    <div class="media rv">
+      <div class="tvshot"><img src="img/tv-home.jpg" srcset="img/tv-home-800.jpg 800w, img/tv-home.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Home screen with a Live Now shelf of live scores over a shared backdrop" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap feat flip">
+    <div class="copy rv">
+      <p class="kicker">Live TV</p>
+      <h2>The category view is the guide</h2>
+      <p>There is no separate guide button. Open a category and you get the channel column, a half hour timeline and a now line that keeps moving. Right and left pan the window one programme at a time.</p>
+      <ul class="ticks">
+        <li>Channel numbers come from the provider, never invented</li>
+        <li>Past blocks open catch up where an Xtream line keeps an archive</li>
+        <li>Guide data is fetched per visible row and cached for thirty minutes</li>
+      </ul>
+      <p>Stalker catch up is not done yet, and there is no full pre built guide database behind this. Rows fill in as you reach them.</p>
+    </div>
+    <div class="media rv">
+      <div class="tvshot"><img src="img/tv-guide.jpg" srcset="img/tv-guide-800.jpg 800w, img/tv-guide.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Guide with free news channels down the left and a half hour timeline across" loading="lazy"><span class="nowline" aria-hidden="true"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="wrap feat">
+    <div class="copy rv">
+      <p class="kicker">Movies and shows</p>
+      <h2>Indexed here, searched here</h2>
+      <div class="stats">
+        <div><b data-count="291467">0</b><span>items indexed on one real line</span></div>
+        <div><b data-count="44">0</b><span>seconds for the full sync</span></div>
+        <div><b data-count="0">0</b><span>network calls per search</span></div>
+      </div>
+      <p>That line held 50,776 live channels, 195,612 films and 45,079 series. Search runs against a local database and answers while you type. Live channels index first and are usable in seconds, while films and shows carry on in the background, and the grids read straight from the server until their own sync lands.</p>
+      <p>Artwork comes from your provider first. Add your own TMDB key and Aurora fills the gaps. A refresh that fails leaves the old library alone: rows are stamped by generation and the stale ones are only purged once a kind has fully succeeded.</p>
+    </div>
+    <div class="media rv stack">
+      <div class="tvshot"><img src="img/tv-movies.jpg" srcset="img/tv-movies-800.jpg 800w, img/tv-movies.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Movies grid of public domain posters" loading="lazy"></div>
+      <div class="tvshot"><img src="img/tv-movie.jpg" srcset="img/tv-movie-800.jpg 800w, img/tv-movie.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Detail page for The General with a Play pill" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="series">
+  <div class="wrap feat flip">
+    <div class="copy rv">
+      <p class="kicker">Series and up next</p>
+      <h2>The next episode starts itself</h2>
+      <p>With forty five seconds left, a card slides in: five seconds for the next episode, ten for a film with an unwatched recommendation. Pause and the countdown holds. Cancel dismisses it for the rest of that title.</p>
+      <p>Forty five seconds is a heuristic, not a detected credit roll. No IPTV provider sends credit markers, so there is nothing to detect. Episode order is remembered per series, and progress sits as a white bar inside the episode card rather than a line of text under it.</p>
+    </div>
+    <div class="media rv">
+      <div class="tvshot">
+        <img src="img/tv-series.jpg" srcset="img/tv-series-800.jpg 800w, img/tv-series.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Series detail page for a public domain Sherlock Holmes episode" loading="lazy">
+        <div class="upnext">
+          <span class="k">Up next</span>
+          <b>S2, E4 &#183; The Mother Hubbard Case</b>
+          <span class="star">&#9733; 7.4</span>
+          <div class="btns">
+            <span class="cd"><i></i><span>Next in 5s</span></span>
+            <span class="cancel">Cancel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tracks">
+  <div class="wrap feat">
+    <div class="copy rv">
+      <p class="kicker">Subtitles and audio</p>
+      <h2>Tracks named by language</h2>
+      <ul class="ticks">
+        <li>Rows read "English, AAC 5.1", not a raw codec string</li>
+        <li>Your pick is remembered for that title and re-applied next time</li>
+        <li>Each viewer sets a preferred audio and subtitle language for everything else</li>
+        <li>Size and delay are adjustable while the track is playing</li>
+      </ul>
+      <p>When a file carries no subtitles at all, Aurora searches OpenSubtitles by title, season and episode, and lists what it downloads above the embedded tracks. Subtitles render white with a shadow and no background box.</p>
+    </div>
+    <div class="media rv">
+      <div class="tp">
+        <h4>Audio</h4>
+        <div class="row foc">English &#183; AAC 5.1</div>
+        <div class="row">&#2361;&#2367;&#2344;&#2381;&#2342;&#2368; &#183; AAC 2.0</div>
+        <h4>Subtitles</h4>
+        <div class="row sel">English (SRT)</div>
+        <div class="row">Fran&#231;ais (CC)</div>
+        <div class="row">Off</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="recs">
+  <div class="wrap feat flip">
+    <div class="copy rv">
+      <p class="kicker">Recommendations</p>
+      <h2>Scored on your device, from your own history</h2>
+      <p>A Recommended row sits in the Movies and Shows rails, another one appears below the detail page when you press down, and the player offers one as the Up Next card on a film. All of it is arithmetic over what this viewer has favourited, finished and opened, with a thirty day half life on how much recent viewing counts.</p>
+      <p>There is no model and no cloud call. The scoring used to run on the main thread and caused an app not responding report on a real BRAVIA, so it was moved off it.</p>
+    </div>
+    <div class="media rv">
+      <div class="score">
+        <div class="r"><span>Favourite</span><span class="t"><i style="width:100%"></i></span><span>3.0</span></div>
+        <div class="r"><span>Finished</span><span class="t"><i style="width:67%"></i></span><span>2.0</span></div>
+        <div class="r"><span>Opened</span><span class="t"><i style="width:17%"></i></span><span>0.5</span></div>
+        <p class="small" style="margin:0">Thirty day half life on recency.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="scores">
+  <div class="wrap feat">
+    <div class="copy rv">
+      <p class="kicker">Live scores</p>
+      <h2>Scores beside the match, never over it</h2>
+      <p>Data comes from ESPN's public feeds. The panel is a real pane next to the video, so it never covers the picture, and it opens by itself when the guide text names both teams of a live fixture.</p>
+      <p>Sofascore extras are a switch in Settings and it is off until you turn it on. The live polling loop has not been soak tested through a full match yet.</p>
+    </div>
+    <div class="media rv">
+      <div class="tvshot"><img src="img/tv-livenow.jpg" srcset="img/tv-livenow-800.jpg 800w, img/tv-livenow.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Live Now shelf with Premier League and county cricket scorecards" loading="lazy"></div>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <ul>
+      <li>Football</li><li>Cricket</li><li>Basketball</li><li>Tennis</li><li>American football</li>
+      <li>Baseball</li><li>Ice hockey</li><li>Rugby</li><li>Formula 1</li><li>Golf</li>
+      <li>Football</li><li>Cricket</li><li>Basketball</li><li>Tennis</li><li>American football</li>
+      <li>Baseball</li><li>Ice hockey</li><li>Rugby</li><li>Formula 1</li><li>Golf</li>
+    </ul>
+  </div>
+</section>
+
+<section id="vpn">
+  <div class="wrap feat flip">
+    <div class="copy rv">
+      <p class="kicker">VPN</p>
+      <h2>In two of the three builds</h2>
+      <p>The sideload APK carries a WireGuard tunnel scoped to Aurora alone, so only the app's traffic is routed. Paste the config or pull it from a URL, and it connects on launch. iPhone, iPad and Mac use the system IKEv2 client with a username and password, which covers the whole device because Apple has no per app VPN outside device management.</p>
+      <p>The Google Play build has no VPN at all: the dependency is not compiled into it. The Apple password lives in the platform keychain. Android keeps its config in local app storage. Verified live with a real Surfshark account on Android and on the Mac. It has never been run on a physical iPhone, because Personal VPN does not work in the simulator.</p>
+    </div>
+    <div class="media rv">
+      <div class="macshot"><img src="img/mac-vpn.jpg" srcset="img/mac-vpn-800.jpg 800w, img/mac-vpn.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="1000" alt="VPN pane on the Mac with IKEv2 provider fields and a WireGuard config box for the TV" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="viewers">
+  <div class="wrap feat">
+    <div class="copy rv">
+      <p class="kicker">Viewers</p>
+      <h2>One install, several people</h2>
+      <p>Each viewer keeps their own Continue Watching, favourites, content languages, preferred tracks, sports and PIN. When there are two or more, the picker comes up at launch, and the profile chip in the header switches between them at any point.</p>
+      <p>Parental locks are keyed by category name. If your provider renames a category, that lock stops applying to it. That is a known limitation and not a security guarantee.</p>
+    </div>
+    <div class="media rv">
+      <div class="tvshot"><img src="img/tv-profile-panel.jpg" srcset="img/tv-profile-panel-800.jpg 800w, img/tv-profile-panel.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Viewer panel with the current viewer, the connected playlist and a settings link" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="downloads">
+  <div class="wrap feat flip">
+    <div class="copy rv">
+      <p class="kicker">Downloads</p>
+      <h2>Kept on the phone, resumed byte exact</h2>
+      <p>Downloads have their own tab on iPhone and iPad and a page in the Mac sidebar. Kill the app or crash it and the file picks up at the byte already on disk: paused at 558 MB it came back at 558 MB, killed at 826 MB it came back at 826 MB, and a 1.85 GB MKV finished and played.</p>
+      <p>A download pauses while you stream, because most panels allow one connection per account. For the same reason the TV lets go of its stream when you press Home and takes it back when you return. Picture in Picture on iPhone is written for both playback engines but has never run on a physical handset, since the simulator cannot do it.</p>
+    </div>
+    <div class="media rv">
+      <div class="phoneshot"><img src="img/ios-downloads.jpg" srcset="img/ios-downloads-400.jpg 400w, img/ios-downloads.jpg 800w" sizes="(max-width: 860px) 240px, 300px" width="800" height="1739" alt="iPhone Downloads tab with a paused public domain film and its progress bar" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="player">
+  <div class="wrap feat">
+    <div class="copy rv">
+      <p class="kicker">Player</p>
+      <h2>Ten second skips and a scrubber that counts down as well as up</h2>
+      <p>Position is saved every fifteen seconds and on pause, so resume lands on the second. Stalls get three layers of recovery: one silent retry on an error, a watchdog that restarts playback after ten seconds of buffering with a frozen position, and a play state read only from the player itself.</p>
+      <p>4K HEVC plays on hardware decoders where the panel has one, verified on a Sony BRAVIA. Speed steps through 1x, 1.25x, 1.5x, 2x and 3x on films and series. Live stays at 1x, since a live feed has no rate to change. The top bar reports the resolution and codecs actually being decoded.</p>
+    </div>
+    <div class="media rv">
+      <div class="tvshot"><img src="img/tv-player.jpg" srcset="img/tv-player-800.jpg 800w, img/tv-player.jpg 1600w" sizes="(max-width: 860px) 100vw, 46vw" width="1600" height="900" alt="Player showing a public domain film with the transport trio, scrubber and a codec line reading 1080p H.264 AAC 5.1" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid">
+    <div><b data-count="4">0</b><span>platforms</span></div>
+    <div><b data-count="3">0</b><span>playlist formats</span></div>
+    <div><b data-count="0">0</b><span>accounts</span></div>
+    <div><b data-count="0">0</b><span>analytics</span></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="kicker rv">FAQ</p>
+    <h2 class="rv">Questions</h2>
+    <div class="qa">
+      <button class="q" aria-expanded="false">What is a playlist, and where do I get one?<i></i></button>
+      <div class="a"><div><p>A playlist is a file or a login your provider gives you that lists the channels and titles you are entitled to. Aurora takes the three common forms: an M3U playlist URL, an Xtream Codes address with a username and password, and a Stalker or MAC portal address. If you subscribe to a provider you already have one of these. Aurora does not sell them and cannot supply one.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Does Aurora TV include any channels or content?<i></i></button>
+      <div class="a"><div><p>Not one. The app ships with an empty library and stays empty until you add your own source. It has no catalogue of its own and no relationship with any provider.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Does it collect any data about me?<i></i></button>
+      <div class="a"><div><p>No. There are no accounts, no analytics, no crash reporting, no advertising and no servers operated by the developer. Your sources, profiles, watch history and PIN are stored on your device and nowhere else. Full detail is in the <a href="privacy.html">Privacy Policy</a>.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Does it work offline?<i></i></button>
+      <div class="a"><div><p>Anything you have downloaded plays with no connection. Your library, guide cache and watch positions are also kept on the device, so browsing works offline too. Live channels and titles you have not downloaded need a connection to your provider, since the video comes from them.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Can more than one person use it?<i></i></button>
+      <div class="a"><div><p>It supports several. Each viewer gets their own profile with separate Continue Watching, favourites, language choices and parental settings, and you switch between them from the header.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Which build has the VPN?<i></i></button>
+      <div class="a"><div><p>The sideload APK, with a WireGuard tunnel scoped to Aurora's traffic, and the iPhone, iPad and Mac apps, using the system IKEv2 client across the whole device. The Google Play build ships without it. On Apple, IPv6 traffic was seen staying on link local routes outside the tunnel during testing, so treat it as covering most traffic rather than all of it.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Does remote play need the internet?<i></i></button>
+      <div class="a"><div><p>No. Aurora Link works over your local Wi-Fi and only while both apps are open. Devices find each other by Bonjour, with a connect by address fallback for networks that block multicast, and there is no relay server to fall back to because none exists. The video itself still comes from your provider.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="q" aria-expanded="false">Where do recommendations come from?<i></i></button>
+      <div class="a"><div><p>From this device only. Aurora weights what the current viewer has favourited, finished and opened, applies a thirty day half life so recent viewing counts for more, and scores candidates by category and year affinity. Nothing is sent anywhere and no model is involved.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="get" class="get">
+  <div class="wrap">
+    <h2 class="rv">Bring a playlist. That is the whole setup.</h2>
+    <p class="lead rv">Coming soon to the App Store and Google Play. A sideload build for Android TV will follow.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+      <a href="mailto:support@auroratvplayer.com">support@auroratvplayer.com</a>
+    </div>
+    <p>Aurora TV is a media player. It provides no channels, playlists or media content. All content comes from sources you configure yourself.</p>
+    <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Copyright 2026 Aurora TV.</p>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nav = document.querySelector(".nav");
+const heroArt = document.querySelector(".hero-art");
+const stage = document.querySelector(".stage");
+const shelfRow = document.querySelector(".shelf-row");
+const backLayers = document.querySelectorAll(".shelf-back i");
+let counters = [];
+let backFlip = false;
+let parked = false;
+
+function fmt(n) { return n.toLocaleString("en-GB"); }
+
+function claimBand() {
+  return innerHeight * (innerWidth <= 860 ? 0.7 : 0.5);
+}
+
+function onReveal(entries) {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    e.target.classList.add("in");
+    revealObs.unobserve(e.target);
+  }
+}
+
+function tick(now) {
+  const live = [];
+  for (const c of counters) {
+    if (!c.t0) c.t0 = now;
+    const p = Math.min(1, (now - c.t0) / 900);
+    c.el.textContent = fmt(Math.round(c.to * (1 - Math.pow(1 - p, 3))));
+    if (p < 1) live.push(c);
+  }
+  counters = live;
+  if (counters.length) requestAnimationFrame(tick);
+}
+
+function onCount(entries) {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    countObs.unobserve(e.target);
+    const to = Number(e.target.dataset.count);
+    if (reduce || to === 0) { e.target.textContent = fmt(to); continue; }
+    counters.push({ el: e.target, to: to, t0: 0 });
+    if (counters.length === 1) requestAnimationFrame(tick);
+  }
+}
+
+function onClaim() {
+  const band = claimBand();
+  let best = null;
+  let near = Infinity;
+  for (const c of claims) {
+    const r = c.getBoundingClientRect();
+    const d = Math.abs(r.top + r.height / 2 - band);
+    if (d < near) { near = d; best = c; }
+  }
+  if (!best) return;
+  stage.dataset.state = best.dataset.state;
+  for (const c of claims) c.classList.toggle("live", c === best);
+}
+
+function onCardFocus(ev) {
+  const a = backLayers[backFlip ? 1 : 0];
+  const b = backLayers[backFlip ? 0 : 1];
+  a.style.backgroundImage = 'url("' + ev.currentTarget.dataset.art + '")';
+  a.style.opacity = ".35";
+  b.style.opacity = "0";
+  backFlip = !backFlip;
+}
+
+function onCardScroll(ev) {
+  ev.currentTarget.scrollIntoView({ block: "nearest", inline: "center" });
+}
+
+function onShelfKey(ev) {
+  if (ev.key !== "ArrowRight" && ev.key !== "ArrowLeft") return;
+  const cards = Array.from(shelfRow.querySelectorAll(".card"));
+  const i = cards.indexOf(document.activeElement);
+  if (i < 0) return;
+  const next = cards[i + (ev.key === "ArrowRight" ? 1 : -1)];
+  if (!next) return;
+  ev.preventDefault();
+  next.focus();
+}
+
+function onQuestion(ev) {
+  const qa = ev.currentTarget.parentElement;
+  const open = qa.classList.toggle("open");
+  ev.currentTarget.setAttribute("aria-expanded", String(open));
+}
+
+function park() {
+  parked = false;
+  nav.classList.toggle("solid", scrollY > 8);
+  if (reduce) return;
+  heroArt.style.transform = "translate3d(0," + Math.min(60, scrollY * 0.5) + "px,0)";
+}
+
+function onScroll() {
+  if (parked) return;
+  parked = true;
+  requestAnimationFrame(park);
+}
+
+const revealObs = new IntersectionObserver(onReveal, { rootMargin: "0px 0px -12% 0px" });
+const countObs = new IntersectionObserver(onCount, { rootMargin: "0px 0px -10% 0px" });
+const claimObs = new IntersectionObserver(onClaim, { threshold: [0, .25, .5, .75, 1] });
+const claims = document.querySelectorAll(".claim");
+
+for (const el of document.querySelectorAll(".rv")) revealObs.observe(el);
+for (const el of document.querySelectorAll("[data-count]")) countObs.observe(el);
+for (const el of claims) claimObs.observe(el);
+for (const el of document.querySelectorAll(".card")) {
+  el.addEventListener("mouseenter", onCardFocus);
+  el.addEventListener("focus", onCardFocus);
+  el.addEventListener("focus", onCardScroll);
+}
+for (const el of document.querySelectorAll(".q")) el.addEventListener("click", onQuestion);
+
+shelfRow.addEventListener("keydown", onShelfKey);
+document.body.classList.add("ready");
+addEventListener("scroll", onScroll, { passive: true });
+park();
+</script>
+</body>
+</html>

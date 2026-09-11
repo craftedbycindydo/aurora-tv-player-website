@@ -1,0 +1,115 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="ABCNews.au" tvg-logo="https://i.imgur.com/BrW7gk8.png" group-title="News",ABC News Australia
+https://abc-news-dmd-streams-1.akamaized.net/out/v1/701126012d044971b3fa89406a440133/index.m3u8
+#EXTINF:-1 tvg-id="AlJazeera.qa" tvg-logo="https://upload.wikimedia.org/wikipedia/ms/thumb/f/f2/Aljazeera_eng.svg/500px-Aljazeera_eng.svg.png" group-title="News",Al Jazeera English
+https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8
+#EXTINF:-1 tvg-id="AlJazeeraMubasher.qa" tvg-logo="https://i.imgur.com/DfJI4t5.png" group-title="News",Al Jazeera Mubasher
+https://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8
+#EXTINF:-1 tvg-id="ArirangTV.kr" tvg-logo="https://i.imgur.com/kk2MdNC.png" group-title="News",Arirang TV
+https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="BloombergTV.us" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_TV.png" group-title="News",Bloomberg TV
+https://bloomberg.com/media-manifest/streams/us.m3u8
+#EXTINF:-1 tvg-id="CBCNewsNetwork.ca" tvg-logo="https://i.imgur.com/SjTdhvJ.png" group-title="News",CBC News Network International
+https://d2ny9lo79ujali.cloudfront.net/CBC_News_International.m3u8
+#EXTINF:-1 tvg-id="CGTN.cn" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png" group-title="News",CGTN
+https://english-livebkali.cgtn.com/live/encgtn.m3u8
+#EXTINF:-1 tvg-id="CGTNArabic.cn" tvg-logo="https://i.imgur.com/AkFFrS7.png" group-title="News",CGTN Arabic
+https://news.cgtn.com/resource/live/arabic/cgtn-a.m3u8
+#EXTINF:-1 tvg-id="CGTNFrench.cn" tvg-logo="https://i.imgur.com/BwhledK.png" group-title="News",CGTN French
+https://news.cgtn.com/resource/live/french/cgtn-f.m3u8
+#EXTINF:-1 tvg-id="CGTNRussian.cn" tvg-logo="https://i.imgur.com/nDWkCmL.png" group-title="News",CGTN Russian
+https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8
+#EXTINF:-1 tvg-id="CGTNSpanish.cn" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png" group-title="News",CGTN Spanish
+https://news.cgtn.com/resource/live/espanol/cgtn-e.m3u8
+#EXTINF:-1 tvg-id="CNA.sg" tvg-logo="https://i.imgur.com/awIDugE.png" group-title="News",CNA
+https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8
+#EXTINF:-1 tvg-id="DW.de" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Deutsche_Welle_symbol_2012.svg/960px-Deutsche_Welle_symbol_2012.svg.png" group-title="News",DW
+https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8
+#EXTINF:-1 tvg-id="EuronewsEnglish.fr" tvg-logo="https://i.imgur.com/8t9mdg9.png" group-title="News",Euronews English
+https://cdn-euronews.akamaized.net/live/eds/euronews-en/25002/index.m3u8
+#EXTINF:-1 tvg-id="EuronewsFrench.fr" tvg-logo="https://i.imgur.com/5A0Wnrv.png" group-title="News",Euronews French
+https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8
+#EXTINF:-1 tvg-id="France24.fr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/France_24_logo_%282013%29.svg/960px-France_24_logo_%282013%29.svg.png" group-title="News",France 24
+https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="NHKWorldJapan.jp" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/NHK_World-Japan_TV.svg/960px-NHK_World-Japan_TV.svg.png" group-title="News",NHK World-Japan
+https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8
+#EXTINF:-1 tvg-id="SkyNewsArabia.ae" tvg-logo="https://i.imgur.com/SvjU4h6.png" group-title="News",Sky News Arabia
+https://stream.skynewsarabia.com/hls/sna.m3u8
+#EXTINF:-1 tvg-id="TRTHaber.tr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/TRT_Haber_Eyl%C3%BCl_2020_Logo.svg/960px-TRT_Haber_Eyl%C3%BCl_2020_Logo.svg.png" group-title="News",TRT Haber
+https://tv-trthaber.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTWorld.tr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png" group-title="News",TRT World
+https://tv-trtworld.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="BloombergOriginals.us" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" group-title="Documentary",Bloomberg Originals
+https://www.bloomberg.com/media-manifest/streams/originals-global.m3u8
+#EXTINF:-1 tvg-id="CGTNDocumentary.cn" tvg-logo="https://i.imgur.com/JHv0WxM.png" group-title="Documentary",CGTN Documentary
+https://news.cgtn.com/resource/live/document/cgtn-doc.m3u8
+#EXTINF:-1 tvg-id="RedBullTV.at" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Red_Bull_TV.png" group-title="Sports",Red Bull TV
+https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master.m3u8
+#EXTINF:-1 tvg-id="TRTSporYildiz.tr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg/960px-TRT_Spor_Y%C4%B1ld%C4%B1z_Logo.svg.png" group-title="Sports",TRT Spor Yildiz
+https://trt.daioncdn.net/trtspor-yildiz/master.m3u8?app=web&platform=trtspor
+#EXTINF:-1 tvg-id="TRTCocuk.tr" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/TRT_%C3%87ocuk_logo_%282021%29.svg/960px-TRT_%C3%87ocuk_logo_%282021%29.svg.png" group-title="Kids",TRT Cocuk
+https://tv-trtcocuk.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="TRTMuzik.tr" tvg-logo="https://i.imgur.com/JgUzRH8.png" group-title="Music",TRT Muzik
+https://tv-trtmuzik.medya.trt.com.tr/master.m3u8
+#EXTINF:-1 tvg-id="NHKWorldPremium.jp" tvg-logo="https://i.imgur.com/4ESi2La.png" group-title="Entertainment",NHK World Premium
+https://media-tyo.hls.nhkworld.jp/hls/wp/live/master.m3u8
+#EXTINF:-1 tvg-id="Tastemade.us" tvg-logo="https://i.imgur.com/xP7Ehn8.png" group-title="Entertainment",Tastemade
+https://pb-rlo4if9lnjthw.akamaized.net/Tastemade.m3u8
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg/500px-Night_Of_The_Living_Dead_%281968%29_-_Poster.jpg" group-title="Movies",Night of the Living Dead (1968)
+https://archive.org/download/notld_201610/notld.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/The_General_%281926%29_-_Movie_Poster_2.png/500px-The_General_%281926%29_-_Movie_Poster_2.png" group-title="Movies",The General (1926)
+https://archive.org/download/the-general-1926-by-buster-keaton/The.General.1926.1080p.BluRay.x264.AAC5.1-%5BYTS.MX%5D.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Plan_9_from_Outer_Space%2C_poster%2C_gtfy.07034.jpg/500px-Plan_9_from_Outer_Space%2C_poster%2C_gtfy.07034.jpg" group-title="Movies",Plan 9 from Outer Space (1959)
+https://archive.org/download/plan-9-from-outer-space_202009/Plan%209%20from%20Outer%20Space.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Charade_%281963_poster%29.jpg/500px-Charade_%281963_poster%29.jpg" group-title="Movies",Charade (1963)
+https://archive.org/download/charade-1963-cary-grant-audrey-hepburn-walter-matthau-1080p-reup/Charade%20%281963%29%20Cary%20Grant%2C%20Audrey%20Hepburn%2C%20Walter%20Matthau%2C%20James%20Coburn%2C%20George%20Kennedy%3B%201080p%5D.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/His_Girl_Friday_%281940_poster%29.jpg/500px-His_Girl_Friday_%281940_poster%29.jpg" group-title="Movies",His Girl Friday (1940)
+https://archive.org/download/his_girl_friday/his_girl_friday.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/The_Cabinet_of_Doctor_Caligari_Movie_poster.jpg/500px-The_Cabinet_of_Doctor_Caligari_Movie_poster.jpg" group-title="Movies",The Cabinet of Dr. Caligari (1920)
+https://archive.org/download/TheCabinetOfDr.Caligari1920FULLMOVIE/The%20Cabinet%20of%20Dr.%20Caligari%20%281920%29%20FULL%20MOVIE.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/The_Stranger_%281946_film_poster%29.jpg/500px-The_Stranger_%281946_film_poster%29.jpg" group-title="Movies",The Stranger (1946)
+https://archive.org/download/thestranger1946_202004/The%20Stranger%20%281946%29.mp4
+#EXTINF:-1 group-title="Movies",The Little Shop of Horrors (1960)
+https://archive.org/download/the-little-shop-of-horrors-1960-by-roger-corman/The.Little.Shop.Of.Horrors.1960.1080p.BluRay.x264-%5BYTS.LT%5D.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Carnival_of_Souls_%281962_one-sheet_poster%29.jpg/500px-Carnival_of_Souls_%281962_one-sheet_poster%29.jpg" group-title="Movies",Carnival of Souls (1962)
+https://archive.org/download/carnival_of_souls/carnival_of_souls.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Sherlock_jr_poster.jpg/500px-Sherlock_jr_poster.jpg" group-title="Movies",Sherlock Jr. (1924)
+https://archive.org/download/sherlock-jr.-1924/Sherlock%20Jr.1924.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Vintage_Potemkin.jpg/500px-Vintage_Potemkin.jpg" group-title="Movies",Battleship Potemkin (1925)
+https://archive.org/download/battleship-potemkin-ussr/Battleship%20Potemkin%20%281925%29%20USA%20Kino%20Lorber%20Bluray.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Harry_Carey_in_Angel_and_the_Badman_1947.jpg/500px-Harry_Carey_in_Angel_and_the_Badman_1947.jpg" group-title="Movies",Angel and the Badman (1947)
+https://archive.org/download/angel-and-the-badman-1947-by-james-edward-grant/Angel.And.The.Badman.1947.1080p.BluRay.x264-%5BYTS.AM%5D.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Edward_G._Robinson_and_Joan_Bennett_in_%27Scarlet_Street%27%2C_1946.jpg/500px-Edward_G._Robinson_and_Joan_Bennett_in_%27Scarlet_Street%27%2C_1946.jpg" group-title="Movies",Scarlet Street (1945)
+https://archive.org/download/scarlet-street-1945-by-fritz-lang/Scarlet.Street.1945.1080p.BluRay.x264.AAC-%5BYTS.MX%5D.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Christopher_Dark_in_Suddenly_%281954%29.jpg/500px-Christopher_Dark_in_Suddenly_%281954%29.jpg" group-title="Movies",Suddenly (1954)
+https://archive.org/download/Suddenly1954/Suddenly_1954.mp4
+#EXTINF:-1 group-title="Movies",Royal Wedding (1951)
+https://archive.org/download/royal-wedding-1951-by-stanley-donen/Royal.Wedding.1951.1080p.WEBRip.x264.AAC-%5BYTS.MX%5D.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Leo_Gordon_in_McLintock%21_%281%29.png/500px-Leo_Gordon_in_McLintock%21_%281%29.png" group-title="Movies",McLintock! (1963)
+https://archive.org/download/McLintock1963/McLintock-1963-.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/D.O.A._%281950_poster%29.jpg/500px-D.O.A._%281950_poster%29.jpg" group-title="Movies",D.O.A. (1949)
+https://archive.org/download/d.-o.-a.-1950/D.O.A.%20%281949%29.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg/500px-Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg" group-title="Series",Sherlock Holmes S01E01 - The Thistle Killer
+https://archive.org/download/SherlockHolmes-TheCaseOfTheThistleKiller/SherlockHolmes-CaseOfTheThistleKiller.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg/500px-Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg" group-title="Series",Sherlock Holmes S01E02 - The Mother Hubbard Case
+https://archive.org/download/SherlockHolmes-TheMotherHubbardCase/SherlockHolmes-TheMotherHubbardCase.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg/500px-Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg" group-title="Series",Sherlock Holmes S01E03 - The Reluctant Carpenter
+https://archive.org/download/SherlockHolmes-TheCaseOfTheReluctantCarpenter/Sherlock_Holmes_Reluctant_Carpenter_03_07_1955.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg/500px-Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg" group-title="Series",Sherlock Holmes S01E04 - The Neurotic Detective
+https://archive.org/download/SherlockHolmes-TheCaseOfTheNeuroticDetective/NeuroticDetective_512kb.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg/500px-Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg" group-title="Series",Sherlock Holmes S01E05 - The Royal Murder
+https://archive.org/download/SherlockHolmes-TheCaseOfTheRoyalMurder/Sherlock_Holmes_Royal_Murder_06_27_1955.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg/500px-Howard_Marion-Crawford_in_Sherlock_Holmes_%28The_Belligerent_Ghost%29.jpg" group-title="Series",Sherlock Holmes S01E06 - Lady Beryl
+https://archive.org/download/SherlockHolmes-TheCaseofLadyBeryl/TheCaseofLadyBeryl.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cisco_Kid_and_Diablo_photo_1950s.jpg/500px-Cisco_Kid_and_Diablo_photo_1950s.jpg" group-title="Series",The Cisco Kid S01E01 - Boomerang
+https://archive.org/download/the-cisco-kid-s-01-e-05-convict-story/The%20Cisco%20Kid%20S01E01%20Boomerang.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cisco_Kid_and_Diablo_photo_1950s.jpg/500px-Cisco_Kid_and_Diablo_photo_1950s.jpg" group-title="Series",The Cisco Kid S01E02 - Counterfeit Money
+https://archive.org/download/the-cisco-kid-s-01-e-05-convict-story/The%20Cisco%20Kid%20S01E02%20Counterfeit%20Money.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cisco_Kid_and_Diablo_photo_1950s.jpg/500px-Cisco_Kid_and_Diablo_photo_1950s.jpg" group-title="Series",The Cisco Kid S01E03 - Rustling
+https://archive.org/download/the-cisco-kid-s-01-e-05-convict-story/The%20Cisco%20Kid%20S01E03%20Rustling.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cisco_Kid_and_Diablo_photo_1950s.jpg/500px-Cisco_Kid_and_Diablo_photo_1950s.jpg" group-title="Series",The Cisco Kid S01E04 - Big Switch
+https://archive.org/download/the-cisco-kid-s-01-e-05-convict-story/The%20Cisco%20Kid%20S01E04%20Big%20Switch.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cisco_Kid_and_Diablo_photo_1950s.jpg/500px-Cisco_Kid_and_Diablo_photo_1950s.jpg" group-title="Series",The Cisco Kid S01E05 - Convict Story
+https://archive.org/download/the-cisco-kid-s-01-e-05-convict-story/The%20Cisco%20Kid%20S01E05%20Convict%20Story.mp4
+#EXTINF:-1 tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Cisco_Kid_and_Diablo_photo_1950s.jpg/500px-Cisco_Kid_and_Diablo_photo_1950s.jpg" group-title="Series",The Cisco Kid S01E06 - Oil Land
+https://archive.org/download/the-cisco-kid-s-01-e-05-convict-story/The%20Cisco%20Kid%20S01E06%20Oil%20Land.mp4
