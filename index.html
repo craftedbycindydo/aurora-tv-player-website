@@ -40,12 +40,25 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 p { margin: 0 0 16px; }
+p, .card b, .card span { text-shadow: 0 1px 3px rgba(0,0,0,.45); }
 h1, h2, h3 { margin: 0 0 16px; font-weight: 700; letter-spacing: -.02em; line-height: 1.08; }
 h2 { font-size: clamp(28px, 3.4vw, 44px); }
 h3 { font-size: 18px; letter-spacing: -.01em; }
 :focus-visible { outline: 2.5px solid #fff; outline-offset: 4px; border-radius: 4px; }
 .wrap { width: var(--col); margin-inline: auto; }
-section { padding-block: var(--rhythm); position: relative; }
+section { padding-block: var(--rhythm); position: relative; z-index: 1; }
+.ambient { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.ambient img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scale(1.12);
+  filter: blur(44px) saturate(1.4);
+  opacity: 0; transition: opacity 1200ms linear;
+}
+.ambient img:first-child { opacity: 1; }
+.ambient .scrim {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,.3) 100%), rgba(28,28,30,.64);
+}
 section, .hero { scroll-margin-top: 88px; }
 .kicker {
   font-size: 12px; font-weight: 600; letter-spacing: .12em;
@@ -86,24 +99,13 @@ section, .hero { scroll-margin-top: 88px; }
   -webkit-backdrop-filter: blur(18px);
 }
 .hero {
-  position: relative; min-height: 100svh; overflow: hidden;
-  display: flex; align-items: center; background: var(--bg);
+  position: relative; z-index: 1; min-height: 100svh; overflow: hidden;
+  display: flex; align-items: center;
   padding-block: clamp(96px, 12vw, 148px) clamp(48px, 6vw, 88px);
 }
-.hero-art { position: absolute; inset: -60px 0 0; z-index: 0; will-change: transform; }
-.hero-art img {
-  width: 100%; height: 100%; object-fit: cover;
-  filter: blur(48px) saturate(1.2); opacity: .45; transform: scale(1.15);
-}
-.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.hero::before {
-  background: linear-gradient(to bottom,
-    rgba(0,0,0,0) 0%, rgba(0,0,0,.13) 28%, rgba(0,0,0,.3) 54%,
-    rgba(0,0,0,.6) 78%, rgba(0,0,0,.88) 100%);
-}
 .hero::after {
-  background: linear-gradient(to right,
-    rgba(0,0,0,.72) 0%, rgba(0,0,0,.44) 30%, rgba(0,0,0,.16) 58%, rgba(0,0,0,0) 82%);
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to right, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 60%);
 }
 .hero-grid {
   position: relative; z-index: 2; display: grid; align-items: center;
@@ -286,7 +288,7 @@ section, .hero { scroll-margin-top: 88px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 8px 0 24px; }
 .stats b { display: block; font-size: clamp(26px, 3vw, 38px); font-weight: 700; letter-spacing: -.02em; }
 .stats span { font-size: 13px; color: var(--t3); }
-.band { background: var(--elev); border-block: 1px solid var(--hair); }
+.band { background: rgba(44,44,46,.7); border-block: 1px solid var(--hair); }
 .band .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; text-align: center; }
 .band b { display: block; font-size: clamp(40px, 5vw, 66px); font-weight: 700; letter-spacing: -.02em; }
 .band span { font-size: 14px; color: var(--t2); }
@@ -312,7 +314,8 @@ section, .hero { scroll-margin-top: 88px; }
 .get { text-align: center; }
 .get h2 { font-size: clamp(34px, 5.6vw, 68px); max-width: 20ch; margin-inline: auto; }
 .get .lead { margin-inline: auto; }
-footer { border-top: 1px solid var(--hair); padding: 40px 0 64px; }
+footer { position: relative; z-index: 1; border-top: 1px solid var(--hair); padding: 40px 0 64px; }
+footer p a { color: var(--accent); }
 footer .links { display: flex; flex-wrap: wrap; gap: 22px; margin-bottom: 20px; font-size: 15px; font-weight: 600; }
 footer .links a:hover { color: var(--accent); }
 footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; }
@@ -330,7 +333,7 @@ footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; 
   .link-grid { display: block; }
   .stage-col {
     position: sticky; top: 64px; z-index: 2;
-    background: var(--bg); padding-bottom: 12px;
+    background: rgba(28,28,30,.99); padding-bottom: 12px;
     mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
     -webkit-mask-image: linear-gradient(#000 calc(100% - 14px), transparent);
   }
@@ -371,6 +374,12 @@ footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; 
 </head>
 <body>
 
+<div class="ambient" aria-hidden="true">
+  <img alt="">
+  <img alt="">
+  <div class="scrim"></div>
+</div>
+
 <header class="nav">
   <a class="mark" href="index.html"><img src="img/icon-64.png" width="28" height="28" alt="">Aurora TV</a>
   <ul>
@@ -382,9 +391,6 @@ footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; 
 </header>
 
 <div class="hero">
-  <div class="hero-art" aria-hidden="true">
-    <img src="img/hero-tv-960.jpg" width="960" height="540" alt="">
-  </div>
   <div class="wrap hero-grid">
     <div class="lockup fade">
     <p class="kicker">A player for the sources you already have</p>
@@ -795,6 +801,7 @@ footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; 
     </div>
     <p>Aurora TV is a media player. It provides no channels, playlists or media content. All content comes from sources you configure yourself.</p>
     <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+    <p>Background photographs from Wikimedia Commons, CC BY-SA. <a href="attribution.txt">Credits</a>.</p>
     <p>Copyright 2026 Aurora TV.</p>
   </div>
 </footer>
@@ -802,13 +809,18 @@ footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; 
 <script>
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const nav = document.querySelector(".nav");
-const heroArt = document.querySelector(".hero-art");
 const stage = document.querySelector(".stage");
+const bdLayers = document.querySelectorAll(".ambient img");
 const shelfRow = document.querySelector(".shelf-row");
 const backLayers = document.querySelectorAll(".shelf-back i");
 let counters = [];
 let backFlip = false;
 let parked = false;
+let bdOrder = [];
+let bdAt = 0;
+let bdFlip = 1;
+let bdNext = "";
+let bdTimer = 0;
 
 function fmt(n) { return n.toLocaleString("en-GB"); }
 
@@ -894,8 +906,51 @@ function onQuestion(ev) {
 function park() {
   parked = false;
   nav.classList.toggle("solid", scrollY > 8);
-  if (reduce) return;
-  heroArt.style.transform = "translate3d(0," + Math.min(60, scrollY * 0.5) + "px,0)";
+}
+
+function bdShuffle() {
+  const a = [];
+  for (let i = 1; i <= 24; i++) a.push("img/bd/bd" + String(i).padStart(2, "0") + ".jpg");
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = a[i];
+    a[i] = a[j];
+    a[j] = t;
+  }
+  return a;
+}
+
+function bdShow(src) {
+  const show = bdLayers[bdFlip ? 0 : 1];
+  const hide = bdLayers[bdFlip ? 1 : 0];
+  show.src = src;
+  show.style.opacity = "1";
+  hide.style.opacity = "0";
+  bdFlip = bdFlip ? 0 : 1;
+}
+
+function bdQueue() {
+  clearTimeout(bdTimer);
+  bdTimer = setTimeout(bdRotate, 24000);
+}
+
+function bdSwap() {
+  bdShow(bdNext);
+  if (!document.hidden) bdQueue();
+}
+
+function bdRotate() {
+  bdAt = (bdAt + 1) % bdOrder.length;
+  bdNext = bdOrder[bdAt];
+  const pre = new Image();
+  pre.onload = bdSwap;
+  pre.onerror = bdSwap;
+  pre.src = bdNext;
+}
+
+function bdVisible() {
+  if (document.hidden) clearTimeout(bdTimer);
+  else bdQueue();
 }
 
 function onScroll() {
@@ -920,6 +975,14 @@ for (const el of document.querySelectorAll(".card")) {
 for (const el of document.querySelectorAll(".q")) el.addEventListener("click", onQuestion);
 
 shelfRow.addEventListener("keydown", onShelfKey);
+
+bdOrder = bdShuffle();
+bdShow(bdOrder[0]);
+if (!reduce) {
+  bdQueue();
+  document.addEventListener("visibilitychange", bdVisible);
+}
+
 document.body.classList.add("ready");
 addEventListener("scroll", onScroll, { passive: true });
 park();

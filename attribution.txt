@@ -1,0 +1,27 @@
+Backdrop images from Wikimedia Commons "Featured pictures of landscapes".
+Each file, source title, author, license:
+
+bd01.jpg, File:01-พระที่นั่งคูหาคฤหาสน์.jpg, BerryJ, CC BY-SA 4.0, via Wikimedia Commons
+bd02.jpg, File:1 pano cuiping yangshuo 2016.jpg, Chensiyuan, CC BY-SA 4.0, via Wikimedia Commons
+bd03.jpg, File:20110419 Ani North Walls Turkey Panorama.jpg, Ggia, CC BY-SA 3.0, via Wikimedia Commons
+bd04.jpg, File:2013 Cogden Bridge.jpg, Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons
+bd05.jpg, File:2013 Rainbow over Washfold.jpg, Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons
+bd06.jpg, File:2014 Track on Fremington Edge.jpg, Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons
+bd07.jpg, File:2014 Yorkshire Dales country road Swaledale Askrigg.jpg, Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons
+bd08.jpg, File:2015 Ribblehead Viaduct 1.jpg, Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons
+bd09.jpg, File:2015 Swaledale from Kisdon Hill.jpg, Kreuzschnabel, CC BY-SA 3.0, via Wikimedia Commons
+bd10.jpg, File:2018 - Château fort de Lourdes.jpg, Moahim, CC BY-SA 4.0, via Wikimedia Commons
+bd11.jpg, File:2019 - Parc national des Pyrenees - Vallée de Gavarnie.jpg, Moahim, CC BY-SA 4.0, via Wikimedia Commons
+bd12.jpg, File:2019 - НПП Подільські Товтри - 02.jpg, Moahim, CC BY-SA 4.0, via Wikimedia Commons
+bd13.jpg, File:2019-03-16 03 Aquaculture in Chile.jpg, Gordon Leggett, CC BY-SA 4.0, via Wikimedia Commons
+bd14.jpg, File:2909 vallon moy res.jpg, Berrucomons, CC BY-SA 3.0, via Wikimedia Commons
+bd15.jpg, File:360° Gottvaterspitze Walgau Rätikon.jpg, Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at), CC BY-SA 3.0 at, via Wikimedia Commons
+bd16.jpg, File:360° Grad Oberzalimalpe, Panorama.jpg, Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at), CC BY-SA 3.0 at, via Wikimedia Commons
+bd17.jpg, File:360° Grad Parzelle Höfle im Lecknertal.jpg, Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at), CC BY-SA 3.0 at, via Wikimedia Commons
+bd18.jpg, File:360° Hochalppass Panorama.jpg, böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons
+bd19.jpg, File:360° Hohe Kugel Panorama.jpg, böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons
+bd20.jpg, File:360° Panorama auf der Roggalspitze 2673 m.jpg, böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons
+bd21.jpg, File:360° Panorama mit hl Maria und Gh Fetz auf dem Bödele.jpg, Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at), CC BY-SA 3.0 at, via Wikimedia Commons
+bd22.jpg, File:360° Schadonapaß.jpg, böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons
+bd23.jpg, File:360° Schalzbachvorsäß Panorama 1.jpg, böhringer friedrich, CC BY-SA 2.5, via Wikimedia Commons
+bd24.jpg, File:360° Schesaplana Panorama.jpg, Feel free to use my photos, but please mention me as the author and if you want send me a  message. or (rufre@lenz-nenning.at), CC BY-SA 3.0 at, via Wikimedia Commons
