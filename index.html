@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Aurora TV, a player for your own playlists</title>
+<title>Aurora TV Player</title>
 <meta name="description" content="Aurora TV plays the M3U playlist, Xtream login or MAC portal you already have, on Android TV, iPhone, iPad and Mac. No accounts, no analytics. The app ships with no channels or films of its own.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
+<meta property="og:title" content="Aurora TV Player">
+<meta property="og:image" content="img/icon-180.png">
 <style>
 :root {
   color-scheme: dark;
@@ -62,7 +66,8 @@ section, .hero { scroll-margin-top: 88px; }
   -webkit-backdrop-filter: blur(24px);
   border-bottom-color: var(--hair);
 }
-.mark { font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.mark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -.01em; }
+.mark img { width: 28px; height: 28px; border-radius: 7px; }
 .nav ul {
   list-style: none; display: flex; gap: 28px;
   position: absolute; left: 50%; transform: translateX(-50%); padding: 0; font-size: 15px; color: var(--t2);
@@ -367,7 +372,7 @@ footer p { font-size: 13px; color: var(--t3); max-width: 70ch; margin: 0 0 8px; 
 <body>
 
 <header class="nav">
-  <a class="mark" href="index.html">Aurora TV</a>
+  <a class="mark" href="index.html"><img src="img/icon-64.png" width="28" height="28" alt="">Aurora TV</a>
   <ul>
     <li><a href="#inside">Features</a></li>
     <li><a href="#link">Link</a></li>
